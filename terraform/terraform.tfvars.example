@@ -1,0 +1,13 @@
+aws_region           = "us-east-1"
+environment          = "dev"
+name_prefix          = "finops-analytics"
+cur_time_unit        = "DAILY"
+db_instance_class    = "db.t3.medium"
+db_allocated_storage = 50
+db_username          = "finops"
+# Inject db_password from a secrets manager / TF_VAR_db_password, never commit it.
+db_password          = "CHANGE_ME"
+
+tags = {
+  Owner = "platform-team"
+}

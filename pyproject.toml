@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "finops-analytics"
+version = "0.1.0"
+description = "Cloud cost analytics, anomaly detection, and dashboards for FinOps"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Abhishek Sawant" }]
+keywords = ["finops", "cloud-cost", "aws-cur", "anomaly-detection", "analytics"]
+dependencies = [
+    "fastapi>=0.111",
+    "uvicorn[standard]>=0.30",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "pandas>=2.2",
+    "numpy>=1.26",
+    "sqlalchemy>=2.0",
+    "pyarrow>=16.0",
+]
+
+[project.optional-dependencies]
+dashboards = ["streamlit>=1.36", "plotly>=5.22"]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.5",
+    "black>=24.0",
+    "pre-commit>=3.7",
+    "httpx>=0.27",
+]
+
+[project.scripts]
+finops-ingest = "finops_analytics.ingestion:main"
+
+[project.urls]
+Homepage = "https://github.com/abhisheksawant52/finops-analytics"
+Issues = "https://github.com/abhisheksawant52/finops-analytics/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: finops-analytics
+  labels:
+    app.kubernetes.io/name: finops-analytics
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: finops-analytics
+  ports:
+    - name: finops-analytics
+      port: 8000
+      targetPort: http
+      protocol: TCP

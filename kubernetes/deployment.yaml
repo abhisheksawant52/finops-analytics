@@ -1,4 +1,69 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: app
+  name: finops-analytics
+  labels:
+    app.kubernetes.io/name: finops-analytics
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: finops-analytics
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: finops-analytics
+    spec:
+      containers:
+        - name: finops-analytics
+          image: ghcr.io/abhisheksawant52/finops-analytics:0.1.0
+          ports:
+            - name: http
+              containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: finops-analytics-config
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: finops-analytics-db
+                  key: database-url
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 30
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: finops-analytics-config
+  labels:
+    app.kubernetes.io/name: finops-analytics
+data:
+  LOG_LEVEL: "INFO"
+  ANOMALY_ZSCORE_THRESHOLD: "3.0"
+  PORT: "8000"

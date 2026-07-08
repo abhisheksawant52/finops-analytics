@@ -1,2 +1,14 @@
+apiVersion: v2
 name: finops-analytics
+description: Helm chart for the FinOps Analytics API
+type: application
 version: 0.1.0
+appVersion: "0.1.0"
+keywords:
+  - finops
+  - cost-analytics
+  - anomaly-detection
+maintainers:
+  - name: Abhishek Sawant
+sources:
+  - https://github.com/abhisheksawant52/finops-analytics
